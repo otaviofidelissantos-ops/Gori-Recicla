@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gori Reclica</title>
+<style>
+:root{--cy:#00e5e5;--on:#031414;--bg:#05090a;--card:#0c1516;--tx:#fff;--mut:#8fb0b0;--bd:#17393a;--ac:#00e5e5;--bad:#ff6b5e;--ok:#00e5e5;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#fff;--card:#f0fbfb;--tx:#05090a;--mut:#46646a;--bd:#bfe9e9;--ac:#007878;--bad:#c0392b;color-scheme:light}}
+*{box-sizing:border-box}html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;background-image:linear-gradient(#00e5e50d 1px,transparent 1px),linear-gradient(90deg,#00e5e50d 1px,transparent 1px);background-size:44px 44px}
+.top{position:sticky;top:0;z-index:20;background:#05090af2;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:10px 16px;border-bottom:1px solid #00e5e555;backdrop-filter:blur(8px)}
+.logo{font-weight:800;font-size:1.15rem;color:#fff;text-decoration:none;letter-spacing:.5px}.logo b{color:var(--cy);text-shadow:0 0 12px #00e5e599}
+.burger{background:none;border:0;padding:8px;cursor:pointer;display:grid;gap:5px}.burger i{display:block;width:26px;height:3px;border-radius:2px;background:var(--cy)}
+.ov{position:fixed;inset:0;background:#000a;z-index:30;display:none}.ov.on{display:block}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(310px,86vw);background:#05090a;color:#fff;z-index:40;transform:translateX(100%);transition:transform .3s;padding:18px 14px;overflow-y:auto;border-left:1px solid #00e5e566}
+.drawer.on{transform:none}
+.drawer h4{margin:4px 8px 14px;color:var(--cy);letter-spacing:3px}
+.drawer a{display:block;color:#fff;text-decoration:none;padding:12px;border-radius:10px;margin-bottom:2px}
+.drawer a.on,.drawer a:hover{background:var(--cy);color:var(--on);font-weight:700}
+.me{background:#00e5e51a;border:1px solid #00e5e544;border-radius:12px;padding:12px;margin:0 0 14px;font-size:.9rem}
+main{max-width:920px;margin:0 auto;padding:18px 16px 60px}
+section{display:none}section.on{display:block;animation:in .5s both}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hero{position:relative;background:#05090a;border:1px solid #00e5e577;border-radius:22px;overflow:hidden;color:#fff;margin-bottom:16px;box-shadow:0 0 40px #00e5e522}
+.orb{height:210px;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 50%,#00e5e533,transparent 60%)}
+.orb svg{width:200px;height:200px}.r1{transform-origin:100px 100px;animation:sp 14s linear infinite}.r2{transform-origin:100px 100px;animation:sp 9s linear infinite reverse}
+@keyframes sp{to{transform:rotate(360deg)}}
+.pulse{animation:pl 2.4s ease-in-out infinite;transform-origin:100px 100px}@keyframes pl{50%{transform:scale(1.08)}}
+.hero .in{padding:6px 22px 26px}
+.hero h1{margin:0;font-size:2.2rem;line-height:1.05}.hero h1 b{color:var(--cy);text-shadow:0 0 18px #00e5e5aa}
+.hero p{color:#b8d4d4;margin:8px 0 16px}
+.tabs{display:flex;gap:6px;margin-bottom:12px}.tabs button{flex:1;padding:10px;border-radius:10px;border:1px solid #00e5e555;background:transparent;color:#fff;font:inherit;cursor:pointer}
+.tabs button.on{background:var(--cy);color:var(--on);font-weight:800}
+.gbtn{width:100%;display:flex;align-items:center;justify-content:center;gap:12px;background:#fff;color:#222;border:0;border-radius:12px;padding:12px;font:600 1rem system-ui;cursor:pointer}
+.or{display:flex;align-items:center;gap:10px;color:#7fa3a3;font-size:.85rem;margin:12px 0}.or:before,.or:after{content:"";flex:1;height:1px;background:#ffffff2a}
+input,select,textarea{width:100%;padding:12px;border-radius:12px;border:1px solid var(--bd);background:#0a1213;color:#fff;font:inherit;margin-bottom:8px}
+input:focus,textarea:focus{outline:2px solid var(--cy)}
+button.p{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:13px 20px;background:var(--cy);color:var(--on);font-weight:800;width:100%;margin-top:4px;box-shadow:0 0 18px #00e5e566}
+button.p:hover{filter:brightness(1.1)}
+.err{color:var(--bad);font-size:.9rem;min-height:1.3em;margin:4px 0 0}
+h2{margin:.2em 0 .1em;font-size:1.7rem}.sub{color:var(--mut);margin:0 0 16px}.ac{color:var(--ac)}
+.card,.stat{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px;margin-bottom:14px}
+.card.g{border-color:#00e5e566;box-shadow:0 0 22px #00e5e514}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:14px}
+.stat{margin:0}.stat b{display:block;font-size:1.9rem;color:var(--ac)}.stat span{color:var(--mut);font-size:.85rem}
+.note{color:var(--mut);font-size:.82rem}.demo{font-style:italic}
+.tag{display:inline-block;font-size:.75rem;padding:3px 10px;border-radius:99px;background:var(--cy);color:var(--on);font-weight:800}.tag.n{background:var(--bad);color:#fff}
+.hb{margin:10px 0}.hb small{display:flex;justify-content:space-between}
+.bar{height:14px;border-radius:7px;background:#00e5e51f;overflow:hidden;position:relative}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#00a8a8,var(--cy));border-radius:7px;transition:width 1.2s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 10px #00e5e599}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.chips button{font:inherit;font-size:.85rem;padding:7px 12px;border-radius:99px;border:1px solid var(--bd);background:transparent;color:var(--tx);cursor:pointer}
+.chips button:hover{border-color:var(--cy)}
+.rate{display:flex;gap:10px;flex-wrap:wrap}.rate button{flex:1;min-width:100px;font:inherit;padding:12px 6px;border-radius:12px;border:2px solid var(--bd);background:transparent;color:var(--tx);cursor:pointer}
+.rate button.sel{border-color:var(--cy);background:#00e5e522}.rate button:disabled{opacity:.6;cursor:default}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.lst{margin:8px 0 0;padding:0;list-style:none}.lst li{padding:10px 0;border-top:1px solid var(--bd)}
+.game{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;align-items:start}
+.sl{margin:10px 0}.sl label{display:flex;justify-content:space-between;font-size:.9rem}
+input[type=range]{padding:0;border:0;background:transparent;accent-color:var(--cy);margin:4px 0}
+.big{font-size:2.4rem;font-weight:800;color:var(--ac)}
+.modal{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;background:#000b;padding:16px}.modal.on{display:flex}
+.modal .box{background:#fff;color:#222;border-radius:16px;padding:22px;width:min(380px,100%)}
+.modal input{background:#fff;color:#222;border-color:#ccc}.modal button.p{background:#1a73e8;color:#fff;box-shadow:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="top"><a class="logo" href="#inicio">GORI <b>RECLICA</b></a><button class="burger" id="bg" aria-label="Abrir menu"><i></i><i></i><i></i></button></div>
+<div class="ov" id="ov"></div>
+<aside class="drawer" id="dr"><h4>MENU</h4><div class="me" id="me"></div><div id="links"></div></aside>
+
+<main>
+<section id="inicio">
+<div class="hero">
+<div class="orb"><svg viewBox="0 0 200 200" aria-hidden="true"><g class="r1"><circle cx="100" cy="100" r="92" fill="none" stroke="#00e5e5" stroke-width="2" stroke-dasharray="6 10"/><circle cx="100" cy="8" r="6" fill="#00e5e5"/></g><g class="r2"><circle cx="100" cy="100" r="68" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.5" stroke-dasharray="2 8"/><circle cx="168" cy="100" r="5" fill="#fff"/></g><g class="pulse"><circle cx="100" cy="100" r="40" fill="#00e5e522" stroke="#00e5e5" stroke-width="2"/><path d="M100 128V92M100 104c-18 0-26-10-26-24c18 0 26 10 26 24zM100 96c14 0 22-8 22-20c-14 0-22 8-22 20z" fill="none" stroke="#00e5e5" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g></svg></div>
+<div class="in">
+<h1>GORI <b>RECLICA</b></h1>
+<p id="hp">Transformando dados em atitudes. Menos desperdício, mais sustentabilidade na nossa escola.</p>
+<div id="lb">
+<div class="tabs"><button id="t1" class="on">Entrar</button><button id="t2">Criar conta</button></div>
+<button class="gbtn" id="gb"><svg width="20" height="20" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.2 5.4-4.7 7.1l7.6 5.9c4.4-4.1 6.9-10.1 6.9-17.5z"/><path fill="#FBBC05" d="M10.5 28.7a14.5 14.5 0 0 1 0-9.4l-7.9-6.1a24 24 0 0 0 0 21.6l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>Continuar com Google</button>
+<div class="or">ou com seu e-mail @escola</div>
+<input id="em" type="email" placeholder="seuemail@escola.pr.gov.br" autocomplete="off">
+<input id="pw" type="password" placeholder="Senha (mínimo 6 caracteres)" autocomplete="off">
+<input id="pw2" type="password" placeholder="Confirmar senha" autocomplete="off" style="display:none">
+<button class="p" id="eb">ENTRAR</button><p class="err" id="ie"></p>
+</div>
+<div id="ib" style="display:none"><button class="p" onclick="location.hash='painel'">IR PARA O PAINEL</button></div>
+</div></div>
+</section>
+
+<section id="perguntas">
+<h2>Antes de começar</h2>
+<p class="sub">Duas perguntas rápidas. Suas respostas ajudam a escola a diminuir o desperdício.</p>
+<div class="card g">
+<label for="a1"><b>1. O que te faz desperdiçar a comida da escola?</b></label>
+<div class="chips" id="c1"></div>
+<textarea id="a1" rows="3" placeholder="Escreva com suas palavras..." style="margin-top:8px"></textarea>
+<label for="a2"><b>2. O que você mudaria na comida da escola para diminuir o desperdício?</b></label>
+<div class="chips" id="c2"></div>
+<textarea id="a2" rows="3" placeholder="Escreva com suas palavras..." style="margin-top:8px"></textarea>
+<p class="err" id="pe"></p><button class="p" id="pb">ENVIAR E ENTRAR NO PAINEL</button>
+<p class="note">As respostas são analisadas em conjunto. Os e-mails não aparecem em nenhum gráfico público.</p>
+</div>
+</section>
+
+<section id="painel">
+<h2 id="hi">Olá, estudante!</h2>
+<p class="sub">Seu painel: dados da escola em tempo real (valores fictícios de exemplo).</p>
+<div class="grid">
+<div class="stat"><b data-n="500" data-s=" kg">0</b><span>Alimentos preparados</span></div>
+<div class="stat"><b data-n="420" data-s=" kg">0</b><span>Consumidos</span></div>
+<div class="stat"><b data-n="80" data-s=" kg" style="color:var(--bad)">0</b><span>Desperdício medido</span></div>
+<div class="stat"><b data-n="16" data-s="%" style="color:var(--bad)">0</b><span>Percentual desperdiçado</span></div>
+</div>
+<div class="two">
+<div class="card g"><h3 style="margin-top:0">Comidas preferidas dos alunos</h3><div id="fc"></div>
+<p class="note">Vote na sua preferida (1 voto por pessoa):</p><div class="chips" id="fv"></div></div>
+<div class="card g"><h3 style="margin-top:0">Para onde vão os alimentos (kg)</h3><div id="kc"></div>
+<p class="note demo">Compostagem: resíduos enviados. Venda e projetos: destino do adubo produzido, após autorizações. Restos de prato que vão para os porcos não entram.</p></div>
+</div>
+<div class="card g"><span class="tag">CARDÁPIO DE HOJE</span><div style="font-size:1.4rem;font-weight:800;margin:8px 0">Arroz, feijão, frango e salada</div>
+<p style="margin:0 0 8px">Como você avalia a refeição de hoje? <span class="note">(anônimo, +10 eco pontos)</span></p>
+<div class="rate" id="rate"><button data-v="0">😍<br>Gostei</button><button data-v="1">😐<br>Regular</button><button data-v="2">🙁<br>Não gostei</button></div>
+<p class="note" id="rm"></p></div>
+</section>
+
+<section id="jogo">
+<h2>Monte seu prato consciente</h2>
+<p class="sub">Coloque só o que você realmente pretende comer. Quanto mais perto da sua fome, mais pontos!</p>
+<div class="card g">
+<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><span class="tag" id="gr">Rodada 1 de 3</span><b>Pontos: <span class="ac" id="gp">0</span></b></div>
+<p id="gs" style="font-size:1.1rem;margin:10px 0 0"></p>
+<div class="game">
+<svg id="pl" viewBox="0 0 200 200" style="width:100%;max-width:260px;margin:auto" role="img" aria-label="Prato com a quantidade escolhida de cada alimento"></svg>
+<div id="sls"></div>
+</div>
+<div class="hb"><small><span>Seu prato: <b id="gt">0</b> g</span><span>Meta: <b id="gm">0</b> g</span></small><div class="bar"><i id="gbr"></i></div></div>
+<p id="gf" class="note" style="min-height:2.6em"></p>
+<button class="p" id="gk">CONFIRMAR PRATO</button>
+<div id="ge" style="display:none;text-align:center"><div class="big" id="gfin"></div><p id="gmsg"></p><button class="p" id="ga">JOGAR DE NOVO</button></div>
+</div>
+</section>
+
+<section id="resultados">
+<h2>Resultados e impacto</h2>
+<p class="sub demo">Exemplo fictício: comparação entre dois períodos equivalentes, antes e depois do Gori Reclica.</p>
+<div class="two">
+<div class="card g"><span class="tag">IMPACTOS POSITIVOS</span><ul class="lst">
+<li><b class="ac" style="font-size:1.4rem">-25%</b> de desperdício alimentar</li>
+<li><b class="ac" style="font-size:1.4rem">+40 kg</b> de resíduos levados à compostagem</li>
+<li><b class="ac" style="font-size:1.4rem">20 kg</b> de adubo usados na horta e em projetos</li></ul></div>
+<div class="card" style="border-color:var(--bad)"><span class="tag n">PONTOS A MELHORAR</span><ul class="lst">
+<li><b style="color:var(--bad);font-size:1.4rem">38%</b> de participação nas avaliações e atividades</li>
+<li><b style="color:var(--bad);font-size:1.4rem">16%</b> da comida ainda volta como resto de prato</li>
+<li>Sobras não servidas ainda sem registro completo</li></ul></div>
+</div>
+<div class="card g"><h3 style="margin-top:0">Evolução do desperdício (%)</h3>
+<svg viewBox="0 0 400 170" width="100%" role="img" aria-label="Desperdício caiu de 21% para 16% em 6 meses"><line x1="30" y1="140" x2="390" y2="140" stroke="#888" stroke-opacity=".5"/><polyline fill="none" stroke="#00e5e5" stroke-width="3" points="40,30 110,50 180,62 250,80 320,92 380,100" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" id="ln"/><g fill="#00e5e5"><circle cx="40" cy="30" r="4"/><circle cx="110" cy="50" r="4"/><circle cx="180" cy="62" r="4"/><circle cx="250" cy="80" r="4"/><circle cx="320" cy="92" r="4"/><circle cx="380" cy="100" r="4"/></g><g fill="#8fb0b0" font-size="11"><text x="32" y="22">21%</text><text x="362" y="92">16%</text><text x="30" y="158">Mês 1</text><text x="170" y="158">Mês 3</text><text x="362" y="158">Mês 6</text></g></svg></div>
+</section>
+</main>
+
+<div class="modal" id="gmod"><div class="box"><h3 style="margin-top:0">Escolha uma conta Google</h3>
+<p style="font-size:.9rem;color:#555">Use sua conta institucional.</p>
+<input id="ge2" type="email" placeholder="seuemail@escola.pr.gov.br" autocomplete="off"><p class="err" id="gerr"></p>
+<button class="p" id="gc">Continuar</button><button class="p" id="gx" style="background:#eee;color:#333">Cancelar</button></div></div>
+
+<script>
+function $(i){return document.getElementById(i)}
+function ld(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
+function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+var RX=/^[a-z0-9._-]+@escola\.pr\.gov\.br$/i,sess=ld('gr_sess'),today=new Date().toDateString(),mode='in';
+function nome(e){var n=e.split('@')[0].split(/[._-]/)[0];return n.charAt(0).toUpperCase()+n.slice(1).toLowerCase()}
+function hash(s){try{var b=new TextEncoder().encode('gr:'+s);return crypto.subtle.digest('SHA-256',b).then(function(d){return Array.from(new Uint8Array(d)).map(function(x){return x.toString(16).padStart(2,'0')}).join('')})}catch(e){return Promise.resolve(btoa(s))}}
+function ans(){return sess&&ld('gr_a_'+sess)}
+function pts(add){var k='gr_pts_'+sess,v=(ld(k)||0)+(add||0);if(add)sv(k,v);return v}
+function setMode(m){mode=m;$('t1').classList.toggle('on',m==='in');$('t2').classList.toggle('on',m==='up');$('pw2').style.display=m==='up'?'block':'none';$('eb').textContent=m==='up'?'CRIAR CONTA':'ENTRAR';$('ie').textContent=''}
+$('t1').onclick=function(){setMode('in')};$('t2').onclick=function(){setMode('up')};
+function start(e){sess=e;sv('gr_sess',e);$('gmod').classList.remove('on');location.hash=ans()?'painel':'perguntas';route()}
+$('eb').onclick=function(){var e=$('em').value.trim().toLowerCase(),p=$('pw').value,er=$('ie');
+if(!RX.test(e)){er.textContent='Use seu e-mail institucional terminado em @escola.pr.gov.br.';return}
+if(p.length<6){er.textContent='A senha precisa ter pelo menos 6 caracteres.';return}
+hash(e+p).then(function(h){var u=ld('gr_u_'+e);
+if(mode==='up'){if(u){er.textContent='Esta conta já existe. Use a aba Entrar.';return}
+if(p!==$('pw2').value){er.textContent='As senhas não conferem.';return}sv('gr_u_'+e,h);start(e)}
+else{if(!u){er.textContent='Conta não encontrada. Crie sua conta primeiro.';return}
+if(u!==h){er.textContent='Senha incorreta.';return}start(e)}})};
+$('gb').onclick=function(){$('gerr').textContent='';$('gmod').classList.add('on')};
+$('gx').onclick=function(){$('gmod').classList.remove('on')};
+$('gc').onclick=function(){var e=$('ge2').value.trim().toLowerCase();if(!RX.test(e)){$('gerr').textContent='Use seu e-mail @escola.pr.gov.br.';return}if(!ld('gr_u_'+e))sv('gr_u_'+e,'google');start(e)};
+var S1=['Já estou sem fome','Não gosto do alimento','Porção grande demais','Pouco tempo no intervalo','Aparência ou tempero'],S2=['Porções menores','Escolher o que quero','Mais variedade','Mais tempo para comer','Temperos diferentes'];
+function chips(id,arr,ta){var h='';arr.forEach(function(s){h+='<button type="button">'+s+'</button>'});$(id).innerHTML=h;
+Array.prototype.forEach.call($(id).children,function(b){b.onclick=function(){var t=$(ta);t.value+=(t.value?'; ':'')+b.textContent}})}
+chips('c1',S1,'a1');chips('c2',S2,'a2');
+$('pb').onclick=function(){var a=$('a1').value.trim(),b=$('a2').value.trim();if(a.length<3||b.length<3){$('pe').textContent='Responda às duas perguntas para continuar.';return}
+sv('gr_a_'+sess,{a:a,b:b});var all=ld('gr_all')||[];all.push({a:a,b:b});sv('gr_all',all);pts(20);location.hash='painel'};
+var FOOD=[['Arroz e feijão',42],['Macarronada',35],['Frango assado',31],['Strogonoff',28],['Pizza',24],['Salada',9]];
+function bars(el,rows,max,u){var h='';rows.forEach(function(r){h+='<div class="hb"><small><span>'+r[0]+'</span><b>'+r[1]+u+'</b></small><div class="bar"><i data-w="'+Math.round(r[1]/max*100)+'"></i></div></div>'});$(el).innerHTML=h}
+function food(){var v=ld('gr_food')||{},rows=FOOD.map(function(r){return[r[0],r[1]+(v[r[0]]||0)]}),m=Math.max.apply(null,rows.map(function(r){return r[1]}));bars('fc',rows,m,' votos');
+var done=ld('gr_fv_'+sess),h='';FOOD.forEach(function(r){h+='<button '+(done?'disabled':'')+'>'+r[0]+'</button>'});$('fv').innerHTML=h;
+Array.prototype.forEach.call($('fv').children,function(b){b.onclick=function(){var x=ld('gr_food')||{};x[b.textContent]=(x[b.textContent]||0)+1;sv('gr_food',x);sv('gr_fv_'+sess,1);pts(5);food();grow()}})}
+function grow(){setTimeout(function(){Array.prototype.forEach.call(document.querySelectorAll('.bar i[data-w]'),function(i){i.style.width=i.dataset.w+'%'})},60)}
+function counters(){Array.prototype.forEach.call(document.querySelectorAll('[data-n]'),function(el){var to=+el.dataset.n,t0=null;function f(t){if(!t0)t0=t;var p=Math.min((t-t0)/1100,1);el.textContent=Math.round(to*(1-Math.pow(1-p,3)))+el.dataset.s;if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)})}
+var NAMES=['Gostei','Regular','Não gostei'],rb=$('rate').children;
+function rated(){var d=ld('gr_v_'+sess)===today;for(var i=0;i<rb.length;i++)rb[i].disabled=d;$('rm').textContent=d?'Avaliação registrada de forma anônima. Volte amanhã! Eco pontos: '+pts():'Eco pontos: '+pts()}
+for(var i=0;i<rb.length;i++)rb[i].onclick=function(){if(ld('gr_v_'+sess)===today)return;var v=ld('gr_votes')||[0,0,0];v[+this.dataset.v]++;sv('gr_votes',v);sv('gr_v_'+sess,today);pts(10);this.classList.add('sel');rated()};
+var ITEMS=[['Arroz','#f4f1e6',0],['Feijão','#7a4a2b',1],['Frango','#e0a15c',2],['Salada','#6abf4b',3]],POS=[[70,70],[130,70],[70,130],[130,130]];
+var SC=[['Fome média',400],['Pouca fome',300],['Muita fome',550],['Fome média',450],['Pouca fome',250]],rnd,sc,cur,gv=[0,0,0,0];
+function build(){var h='';ITEMS.forEach(function(it,i){h+='<div class="sl"><label for="s'+i+'"><span>'+it[0]+'</span><b id="v'+i+'">0 g</b></label><input type="range" id="s'+i+'" min="0" max="250" step="10" value="0"></div>'});$('sls').innerHTML=h;
+ITEMS.forEach(function(it,i){$('s'+i).oninput=upd})}
+function upd(){var t=0;ITEMS.forEach(function(it,i){gv[i]=+$('s'+i).value;t+=gv[i];$('v'+i).textContent=gv[i]+' g'});
+var g='<circle cx="100" cy="100" r="96" fill="#fff" stroke="#00e5e5" stroke-width="4"/><circle cx="100" cy="100" r="76" fill="none" stroke="#ddd"/>';
+ITEMS.forEach(function(it,i){if(gv[i])g+='<circle cx="'+POS[i][0]+'" cy="'+POS[i][1]+'" r="'+(6+Math.sqrt(gv[i])*2.1).toFixed(1)+'" fill="'+it[1]+'" opacity=".92"/>'});$('pl').innerHTML=g;
+$('gt').textContent=t;$('gbr').style.width=Math.min(t/(cur[1]*1.6)*100,100)+'%';
+var d=(t-cur[1])/cur[1];$('gf').textContent=!t?'Escolha as porções do seu prato.':d>.15?'Está demais: cerca de '+(t-cur[1])+' g podem virar desperdício. Dá para repetir depois!':d<-.15?'Está pouco. Sem problema: repetir é melhor que desperdiçar.':'Quase perfeito! Esse prato combina com a sua fome.'}
+function round(){cur=SC[rnd];gv=[0,0,0,0];build();$('gr').textContent='Rodada '+(rnd+1)+' de 3';$('gs').innerHTML='Você está com <b class="ac">'+cur[0].toLowerCase()+'</b>. Seu prato ideal tem uns <b class="ac">'+cur[1]+' g</b>.';$('gm').textContent=cur[1];upd()}
+function newGame(){SC.sort(function(){return Math.random()-.5});rnd=0;sc=0;$('gp').textContent=0;$('ge').style.display='none';$('gk').style.display='block';$('sls').parentNode.style.display='grid';round()}
+$('gk').onclick=function(){var t=gv[0]+gv[1]+gv[2]+gv[3];if(!t){$('gf').textContent='Coloque algo no prato primeiro.';return}
+var s=Math.max(0,Math.round(100-Math.abs(t-cur[1])/cur[1]*200));if(gv.every(function(x){return x>0}))s+=10;sc+=s;$('gp').textContent=sc;rnd++;
+if(rnd<3){$('gf').textContent='+'+s+' pontos! Próxima rodada...';setTimeout(round,900)}
+else{var e=Math.round(sc/10);pts(e);var best=Math.max(sc,ld('gr_best')||0);sv('gr_best',best);$('sls').parentNode.style.display='none';$('gk').style.display='none';$('ge').style.display='block';
+$('gfin').textContent=sc+' pontos';$('gmsg').textContent=(sc>=230?'Prato consciente nível máximo! ':sc>=140?'Muito bem! ':'Dá para melhorar: tente servir só o que vai comer. ')+'+'+e+' eco pontos. Seu recorde: '+best+'.'}};
+$('ga').onclick=newGame;
+var PAGES=[['painel','📊 Painel'],['jogo','🎮 Jogo do prato consciente'],['resultados','📈 Resultados e impacto'],['perguntas','📝 Minhas respostas'],['inicio','🏠 Início']],drawer=$('dr'),ov=$('ov');
+function openD(o){drawer.classList.toggle('on',o);ov.classList.toggle('on',o)}
+$('bg').onclick=function(){openD(true)};ov.onclick=function(){openD(false)};
+function route(){var h=location.hash.slice(1),ids=['inicio','perguntas','painel','jogo','resultados'];if(ids.indexOf(h)<0)h='inicio';
+if(h!=='inicio'&&!sess){h='inicio';$('ie').textContent='Entre com sua conta institucional para acessar.'}
+else if(sess&&!ans()&&h!=='inicio'&&h!=='perguntas')h='perguntas';
+ids.forEach(function(i){$(i).classList.toggle('on',i===h)});
+var l='';PAGES.forEach(function(x){if(sess||x[0]==='inicio')l+='<a href="#'+x[0]+'" class="'+(x[0]===h?'on':'')+'">'+x[1]+'</a>'});if(sess)l+='<a href="#inicio" id="out">🚪 Sair</a>';$('links').innerHTML=l;
+if($('out'))$('out').onclick=function(){sess=null;sv('gr_sess',null);location.hash='inicio';route()};
+$('me').innerHTML=sess?'Olá, <b>'+nome(sess)+'</b><br><small>'+sess+'</small><br>🌱 '+pts()+' eco pontos':'Visitante: entre para acessar';
+$('lb').style.display=sess?'none':'block';$('ib').style.display=sess?'block':'none';
+$('hp').textContent=sess?'Olá, '+nome(sess)+'! Vamos transformar dados em atitudes?':'Transformando dados em atitudes. Menos desperdício, mais sustentabilidade na nossa escola.';
+$('hi').textContent=sess?'Olá, '+nome(sess)+'!':'Olá, estudante!';
+var a=ans();if(a){$('a1').value=a.a;$('a2').value=a.b}
+if(h==='painel'){food();bars('kc',[['Compostagem',120],['Projetos dos alunos',20],['Venda',15]],120,' kg');grow();counters();rated()}
+if(h==='jogo')newGame();
+if(h==='resultados'){var ln=$('ln');ln.style.transition='none';ln.style.strokeDashoffset=1;setTimeout(function(){ln.style.transition='stroke-dashoffset 1.6s ease';ln.style.strokeDashoffset=0},60)}
+openD(false);window.scrollTo(0,0)}
+window.addEventListener('hashchange',route);route();
+</script>
+</body>
+</html>
